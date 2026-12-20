@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChainlyJobs — Portal Kerja Ekosistem Chainly</title>
+<meta name="description" content="ChainlyJobs: cari lowongan, lamar, lacak status lamaran, bangun CV, dan lihat dashboard grafik karier. Demo ekosistem Chainly dengan login ChainlySSO.">
+<meta name="theme-color" content="#0A2A6B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A2A6B'/%3E%3Crect x='14' y='24' width='36' height='26' rx='5' fill='%23fff'/%3E%3Cpath d='M24 24v-4a8 8 0 0 1 16 0v4' fill='none' stroke='%230B6BFF' stroke-width='5'/%3E%3Crect x='14' y='34' width='36' height='5' fill='%230B6BFF'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0A2A6B;--blue:#0B6BFF;--blue-d:#0B4FD6;--sky:#EAF2FF;--sky2:#D6E6FF;--ink:#0E1E3D;--mut:#5A6B8C;--line:#D9E4F5;--bg:#F4F8FF;--card:#fff;--ok:#0E9F6E;--warn:#E8A13A;--bad:#D64545;--r:16px;--shadow:0 10px 30px rgba(10,42,107,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--blue-d)}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;color:#fff;flex:none}
+.logo em{font-style:normal;color:var(--blue)}
+nav.main{display:flex;gap:2px;margin-left:8px;flex-wrap:wrap}
+nav.main button{border:0;background:none;padding:9px 10px;font-size:14.5px;white-space:nowrap;border-radius:999px;font-weight:700;color:var(--mut);min-height:42px}
+nav.main button.on{background:var(--sky);color:var(--navy)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.iconbtn{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:18px;color:var(--navy)}
+.iconbtn .badge{position:absolute;top:-4px;right:-4px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.langbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;font-weight:800;color:var(--navy);min-height:42px}
+#csso-login,#csso-chip{min-height:42px!important;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#0B3FA0 55%,var(--blue) 130%);color:#fff;padding:38px 0 30px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4.4vw,42px);letter-spacing:-.02em;line-height:1.12}
+.hero p{margin:0 0 20px;color:#C9DEFF;max-width:640px;line-height:1.55}
+.searchbar{display:flex;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:var(--shadow);flex-wrap:wrap}
+.searchbar input[type=search]{flex:1 1 220px;border:0;outline:0;font-size:16px;padding:10px 12px;min-height:46px;color:var(--ink);background:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:800;min-height:44px;text-decoration:none;font-size:15px}
+.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:var(--blue-d)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-g{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-s{background:var(--sky);color:var(--navy)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.hero-stats{display:flex;gap:26px;margin-top:20px;flex-wrap:wrap}
+.hero-stats b{font-size:22px;display:block}
+.hero-stats span{color:#B9D2FF;font-size:13px}
+main{padding:22px 0 90px}
+.view{display:none}.view.on{display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters select,.filters input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;font:inherit;color:var(--ink)}
+.chip-toggle{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;min-height:44px;color:var(--mut)}
+.chip-toggle.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(10,42,107,.04)}
+.job-card{display:flex;flex-direction:column;gap:10px}
+.job-head{display:flex;gap:12px;align-items:flex-start}
+.logo-tile{width:52px;height:52px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--blue))}
+.logo-tile.alt{background:linear-gradient(135deg,#0B4FD6,#38B6FF)}
+.logo-tile.alt2{background:linear-gradient(135deg,#123B8F,#0E9F6E)}
+.job-card h3{margin:0;font-size:17px;line-height:1.3}
+.company{color:var(--mut);font-weight:600;font-size:14px;margin-top:2px}
+.savebtn{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;color:#B7C6E2;flex:none}
+.savebtn.on{color:var(--warn);border-color:#F3D9AE;background:#FFF8EC}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--sky);color:var(--navy);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.tag.remote{background:#E2F6EE;color:#087A54}
+.tag.level{background:#FFF3DF;color:#9A6408}
+.salary{font-weight:900;color:var(--navy);font-size:16px}
+.salary small{color:var(--mut);font-weight:600}
+.job-foot{display:flex;align-items:center;gap:8px;margin-top:auto}
+.job-foot .when{color:var(--mut);font-size:13px;margin-right:auto}
+.match{font-size:12.5px;font-weight:800;color:#087A54;background:#E2F6EE;border-radius:999px;padding:4px 10px}
+h2.sec{font-size:24px;letter-spacing:-.01em;margin:6px 0 4px;color:var(--navy)}
+.sub{color:var(--mut);margin:0 0 18px;line-height:1.55}
+.empty{text-align:center;padding:44px 18px;color:var(--mut)}
+.empty b{color:var(--navy);display:block;font-size:17px;margin-bottom:6px}
+.modal-bg{position:fixed;inset:0;background:rgba(6,22,54,.55);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.on{display:flex}
+.modal{background:#fff;width:min(760px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:24px 22px 30px;animation:up .22s ease}
+@media(min-width:700px){.modal-bg{align-items:center;padding:20px}.modal{border-radius:22px}}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+.modal h3{margin:0;font-size:22px;color:var(--navy)}
+.x{float:right;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px}
+.detail-sec{margin-top:18px}.detail-sec h4{margin:0 0 8px;color:var(--navy)}
+.detail-sec p,.detail-sec li{line-height:1.6;color:#2B3D63}
+.detail-sec ul{margin:0;padding-left:20px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.kv div{background:var(--sky);border-radius:12px;padding:12px}
+.kv span{display:block;color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kv b{color:var(--navy)}
+.steps{display:flex;gap:6px;margin:16px 0}
+.steps i{flex:1;height:6px;border-radius:99px;background:var(--sky2)}
+.steps i.on{background:var(--blue)}
+label.f{display:block;font-weight:700;color:var(--navy);margin:14px 0 6px;font-size:14px}
+input.in,textarea.in,select.in{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;min-height:46px;background:#fff;color:var(--ink)}
+textarea.in{min-height:110px;resize:vertical;line-height:1.55}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.modal-foot{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.modal-foot .sp{flex:1}
+.pipe{display:flex;align-items:flex-start;margin:14px 0 4px;overflow-x:auto;padding-bottom:6px}
+.pipe .st{flex:1;min-width:74px;text-align:center;position:relative}
+.pipe .dot{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--sky2);margin:0 auto;display:grid;place-items:center;font-size:13px;color:#fff;position:relative;z-index:1}
+.pipe .st.done .dot{background:var(--blue);border-color:var(--blue)}
+.pipe .st.now .dot{border-color:var(--blue);box-shadow:0 0 0 5px var(--sky)}
+.pipe .st.bad .dot{background:var(--bad);border-color:var(--bad)}
+.pipe .st::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--sky2)}
+.pipe .st:first-child::before{display:none}
+.pipe .st.done::before,.pipe .st.now::before{background:var(--blue)}
+.pipe .lb{font-size:11.5px;font-weight:700;color:var(--mut);margin-top:6px;line-height:1.25}
+.pipe .st.now .lb{color:var(--navy)}
+.timeline{margin:12px 0 0;padding:0;list-style:none}
+.timeline li{padding:8px 0 8px 20px;border-left:2px solid var(--sky2);position:relative;color:#2B3D63;line-height:1.5}
+.timeline li::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.timeline small{color:var(--mut);display:block}
+.app-card{margin-bottom:14px}
+.status-pill{border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;background:var(--sky);color:var(--navy)}
+.status-pill.ok{background:#E2F6EE;color:#087A54}.status-pill.bad{background:#FDE8E8;color:#A82E2E}.status-pill.warn{background:#FFF3DF;color:#9A6408}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:linear-gradient(150deg,var(--navy),#0B3FA0);color:#fff;border-radius:var(--r);padding:18px}
+.kpi:nth-child(2){background:linear-gradient(150deg,#0B4FD6,var(--blue))}
+.kpi:nth-child(3){background:linear-gradient(150deg,#087A54,#0E9F6E)}
+.kpi:nth-child(4){background:linear-gradient(150deg,#7A4FD0,#0B6BFF)}
+.kpi b{font-size:32px;display:block;letter-spacing:-.02em}
+.kpi span{color:#C9DEFF;font-size:13px;font-weight:600}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.dash-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:860px){.dash-grid,.dash-grid2{grid-template-columns:1fr}}
+.chart-card h4{margin:0 0 2px;color:var(--navy);font-size:16px}
+.chart-card .hint{color:var(--mut);font-size:13px;margin:0 0 10px}
+canvas.chart{width:100%;display:block}
+.seg{display:inline-flex;background:var(--sky);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;font-weight:800;color:var(--mut);min-height:40px}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(10,42,107,.12)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13.5px;color:#2B3D63}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.funnel-row{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.funnel-bar{height:26px;border-radius:8px;background:linear-gradient(90deg,var(--navy),var(--blue));min-width:6px;transition:width .6s ease}
+.rec-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rec-row:last-child{border-bottom:0}
+.cv-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.cv-layout{grid-template-columns:1fr}}
+.cv-paper{background:#fff;border:1px solid var(--line);border-radius:8px;padding:34px 36px;box-shadow:var(--shadow);min-height:520px}
+.cv-paper h3{margin:0;font-size:26px;color:var(--navy)}
+.cv-paper .role{color:var(--blue-d);font-weight:700;margin:2px 0 4px}
+.cv-paper .contact{color:var(--mut);font-size:13.5px}
+.cv-paper h5{margin:20px 0 8px;color:var(--navy);text-transform:uppercase;letter-spacing:.06em;font-size:13px;border-bottom:2px solid var(--sky2);padding-bottom:5px}
+.cv-paper p,.cv-paper li{line-height:1.6;color:#2B3D63;font-size:14.5px}
+.cv-paper ul{margin:0;padding-left:18px}
+.cv-paper.classic{font-family:Georgia,"Times New Roman",serif}
+.cv-paper.classic h3{color:#111;text-align:center}
+.cv-paper.classic .role,.cv-paper.classic .contact{text-align:center;color:#444}
+.cv-paper.classic h5{color:#111;border-bottom:1px solid #999}
+.score-ring{display:flex;align-items:center;gap:16px}
+.score-num{font-size:40px;font-weight:900;color:var(--navy)}
+.meter{height:12px;background:var(--sky);border-radius:99px;overflow:hidden;flex:1}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--ok));border-radius:99px;transition:width .5s ease}
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th{text-align:left;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding:10px 8px;border-bottom:2px solid var(--line)}
+table.tbl td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl-wrap{overflow-x:auto}
+table.tbl select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;background:#fff}
+.notif-panel{position:fixed;top:72px;right:14px;width:min(380px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);z-index:70;padding:16px;display:none;max-height:70dvh;overflow:auto}
+.notif-panel.on{display:block}
+.notif{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5;font-size:14.5px}
+.notif:last-child{border-bottom:0}
+.notif small{color:var(--mut);display:block}
+.notif.unread{font-weight:600}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;border-radius:999px;padding:13px 22px;font-weight:700;z-index:100;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+nav.bottom{display:none}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mut);font-size:14px;line-height:1.6;background:#fff}
+@media(max-width:900px){
+  nav.main{display:none}
+  main{padding-bottom:110px}
+  nav.bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav.bottom button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--mut);min-height:52px;border-radius:12px;padding:6px 2px}
+  nav.bottom button .ic{font-size:20px;line-height:1}
+  nav.bottom button.on{color:var(--blue-d);background:var(--sky)}
+  .logo{font-size:17px;gap:7px}
+  .top-in{gap:8px}
+  .langbtn{padding:8px 10px}
+  #csso-login{font-size:0!important;padding:6px 13px!important}
+  #csso-login::after{content:"Masuk SSO";font-size:13px;font-weight:700}
+  #csso-chip{max-width:158px}
+  #csso-chip [data-sso-name]{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media print{
+  body *{visibility:hidden}
+  .cv-paper,.cv-paper *{visibility:visible}
+  .cv-paper{position:absolute;inset:0;box-shadow:none;border:0;border-radius:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#" data-nav="jobs"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="30" rx="6" fill="#fff"/><path d="M22 24v-5a10 10 0 0 1 20 0v5" fill="none" stroke="#7FB4FF" stroke-width="6"/><rect x="10" y="36" width="44" height="6" fill="#0B6BFF"/></svg></span>Chainly<em>Jobs</em></a>
+  <nav class="main" id="mainNav" aria-label="Utama"></nav>
+  <div class="top-right">
+    <button class="iconbtn" id="bellBtn" aria-label="Notifikasi">🔔<span class="badge" id="bellBadge" hidden>0</span></button>
+    <button class="langbtn" id="langBtn">EN</button>
+    <span id="chainlysso-chip"></span>
+  </div>
+</div></header>
+
+<section class="hero" id="hero"><div class="wrap">
+  <h1 id="heroTitle">Kerja berikutnya mulai dari sini.</h1>
+  <p id="heroSub">Lowongan teknologi, data, desain, keuangan, dan operasional di Jakarta, Bekasi, Bandung, dan remote. Lamar dengan profil ChainlySSO, lacak tiap tahapnya, bangun CV, lalu pantau semuanya di dashboard grafik.</p>
+  <form class="searchbar" id="searchForm">
+    <input type="search" id="searchInput" placeholder="Cari posisi, perusahaan, atau skill — mis. React, data analyst, magang" aria-label="Cari lowongan">
+    <button class="btn btn-p" type="submit" id="searchBtn">Cari lowongan</button>
+  </form>
+  <div class="hero-stats" id="heroStats"></div>
+</div></section>
+
+<main class="wrap">
+  <section class="view on" id="view-jobs">
+    <div class="filters" id="filters"></div>
+    <p class="sub" id="resultCount" role="status"></p>
+    <div class="grid" id="jobGrid"></div>
+    <div id="jobEmpty"></div>
+  </section>
+
+  <section class="view" id="view-saved">
+    <h2 class="sec" data-t="savedH">Lowongan tersimpan</h2>
+    <p class="sub" data-t="savedSub">Bookmark kamu tersimpan per akun ChainlySSO di browser ini.</p>
+    <div class="grid" id="savedGrid"></div>
+    <div id="savedEmpty"></div>
+  </section>
+
+  <section class="view" id="view-apps">
+    <h2 class="sec" data-t="appsH">Lamaran saya</h2>
+    <p class="sub" data-t="appsSub">Pantau perjalanan tiap lamaran dari terkirim sampai offering. Tombol simulasi memajukan status seperti balasan rekruter.</p>
+    <div id="appsList"></div>
+  </section>
+
+  <section class="view" id="view-cv">
+    <h2 class="sec" data-t="cvH">CV Builder</h2>
+    <p class="sub" data-t="cvSub">Isi formulir, pratinjau berubah langsung. Cetak atau simpan sebagai PDF dari tombol di bawah pratinjau.</p>
+    <div class="cv-layout">
+      <div class="card" id="cvForm"></div>
+      <div>
+        <div class="card" style="margin-bottom:14px"><div class="score-ring">
+          <div><div class="score-num" id="cvScore">0%</div><div style="color:var(--mut);font-weight:700;font-size:13px" data-t="cvComplete">Kelengkapan CV</div></div>
+          <div class="meter"><i id="cvMeter" style="width:0%"></i></div>
+        </div><p class="sub" id="cvTips" style="margin:10px 0 0"></p></div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <div class="seg" id="cvTemplateSeg">
+            <button data-tpl="modern" class="on">Modern</button><button data-tpl="classic" data-t="classic">Klasik</button>
+          </div>
+          <button class="btn btn-n" id="printCvBtn" data-t="printCv">Cetak / PDF</button>
+        </div>
+        <div class="cv-paper" id="cvPreview"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-dashboard">
+    <h2 class="sec" data-t="dashH">Dashboard</h2>
+    <p class="sub" data-t="dashSub">Grafik perjalanan kariermu: lamaran dari waktu ke waktu, status, kategori, funnel, dan kisaran gaji.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="dash-grid">
+      <div class="card chart-card">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="flex:1;min-width:180px"><h4 data-t="lineH">Grafik garis lamaran</h4><p class="hint" data-t="lineHint">Total kumulatif lamaran terkirim. Sentuh atau arahkan kursor untuk detail per hari.</p></div>
+          <div class="seg" id="rangeSeg"><button data-range="7" data-t="d7">7 hari</button><button data-range="30" class="on" data-t="d30">30 hari</button></div>
+        </div>
+        <canvas class="chart" id="lineChart" height="300" role="img" aria-label="Grafik garis lamaran"></canvas>
+        <p class="hint" id="lineTip" style="min-height:20px;margin-top:8px"></p>
+      </div>
+      <div class="card chart-card">
+        <h4 data-t="donutH">Lamaran per status</h4><p class="hint" data-t="donutHint">Sebaran status pipeline saat ini.</p>
+        <canvas class="chart" id="donutChart" height="240" role="img" aria-label="Donut status lamaran"></canvas>
+        <div class="legend" id="donutLegend"></div>
+      </div>
+    </div>
+    <div class="dash-grid2">
+      <div class="card chart-card">
+        <h4 data-t="barH">Lamaran per kategori</h4><p class="hint" data-t="barHint">Bidang yang paling sering kamu lamar.</p>
+        <canvas class="chart" id="barChart" height="240" role="img" aria-label="Bar kategori"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h4 data-t="funnelH">Funnel konversi</h4><p class="hint" data-t="funnelHint">Berapa lamaran yang mencapai tiap tahap.</p>
+        <div id="funnel"></div>
+      </div>
+      <div class="card chart-card">
+        <h4 data-t="salaryH">Kisaran gaji lowongan</h4><p class="hint" data-t="salaryHint">Rata-rata gaji maksimum per kategori (juta Rp/bulan).</p>
+        <canvas class="chart" id="salaryChart" height="240" role="img" aria-label="Grafik gaji"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h4 data-t="recH">Rekomendasi untukmu</h4><p class="hint" data-t="recHint">Skor kecocokan dari skill di CV Builder kamu.</p>
+        <div id="recList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-company">
+    <h2 class="sec" data-t="compH">Mode perusahaan</h2>
+    <p class="sub" data-t="compSub">Pasang lowongan baru (langsung muncul di daftar), kelola pelamar, dan lihat statistik rekrutmen.</p>
+    <div class="kpis" id="compKpis"></div>
+    <div class="dash-grid2" style="margin:0 0 14px">
+      <div class="card chart-card"><h4 data-t="compBarH">Pelamar per lowongan</h4><p class="hint" data-t="compBarHint">Lowongan dengan pelamar terbanyak.</p>
+        <canvas class="chart" id="compBar" height="230" role="img" aria-label="Pelamar per lowongan"></canvas></div>
+      <div class="card chart-card"><h4 data-t="compLineH">Grafik garis pelamar masuk</h4><p class="hint" data-t="compLineHint">Pelamar baru per hari, 14 hari terakhir (simulasi).</p>
+        <canvas class="chart" id="compLine" height="230" role="img" aria-label="Grafik pelamar masuk"></canvas></div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h4 style="margin:0 0 4px;color:var(--navy)" data-t="postH">Pasang lowongan baru</h4>
+      <form id="postJobForm"></form>
+    </div>
+    <div class="card">
+      <h4 style="margin:0 0 4px;color:var(--navy)" data-t="applicantsH">Daftar pelamar</h4>
+      <p class="hint" style="color:var(--mut);font-size:13px" data-t="applicantsHint">Ubah status pelamar; perubahan tersimpan di browser ini.</p>
+      <div class="tbl-wrap"><table class="tbl" id="applicantTable"></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-alerts">
+    <h2 class="sec" data-t="alertsH">Job alert &amp; pencarian tersimpan</h2>
+    <p class="sub" data-t="alertsSub">Berlangganan kata kunci; kami hitung lowongan yang cocok saat ini. Simpan juga kombinasi filter favoritmu.</p>
+    <div class="dash-grid2" style="margin-top:0">
+      <div class="card">
+        <h4 style="margin:0;color:var(--navy)" data-t="newAlertH">Alert baru</h4>
+        <form id="alertForm">
+          <label class="f" for="alertKeyword" data-t="keyword">Kata kunci</label>
+          <input class="in" id="alertKeyword" placeholder="mis. React, data, magang UI/UX" required>
+          <label class="f" for="alertLoc" data-t="location">Lokasi</label>
+          <select class="in" id="alertLoc"><option value="">Semua lokasi</option><option>Jakarta</option><option>Bekasi</option><option>Bandung</option><option>Remote</option></select>
+          <button class="btn btn-p" type="submit" style="margin-top:16px" data-t="subscribe">Berlangganan alert</button>
+        </form>
+        <div id="alertList" style="margin-top:16px"></div>
+      </div>
+      <div class="card">
+        <h4 style="margin:0;color:var(--navy)" data-t="savedSearchH">Pencarian tersimpan</h4>
+        <p class="hint" style="color:var(--mut);font-size:13px" data-t="savedSearchHint">Simpan filter yang sedang aktif di halaman Lowongan, lalu terapkan lagi kapan saja.</p>
+        <button class="btn btn-s" id="saveSearchBtn" data-t="saveCurrent">Simpan pencarian saat ini</button>
+        <div id="savedSearchList" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <b style="color:var(--navy)">ChainlyJobs</b> — <span data-t="footDemo">bagian dari ekosistem Chainly. Demo: lowongan dan perusahaan bersifat contoh, data lamaran/CV tersimpan lokal per akun ChainlySSO di browser ini, status pipeline adalah simulasi.</span><br>
+  <a href="/ecosystem/">Ekosistem Chainly</a> · <a href="/chainlyid/">Portal ChainlySSO</a> · <a href="/">Portofolio</a>
+</div></footer>
+
+<nav class="bottom" id="bottomNav" aria-label="Navigasi bawah"></nav>
+<div class="notif-panel" id="notifPanel" role="dialog" aria-label="Notifikasi"></div>
+<div class="modal-bg" id="detailBg"><div class="modal" id="detailModal" role="dialog" aria-modal="true"></div></div>
+<div class="modal-bg" id="applyBg"><div class="modal" id="applyModal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/chainlyid/chainlysso.js" data-app="chainlyjobs" data-app-name="ChainlyJobs" defer></script>
+<script>
+"use strict";
+/* ============ ChainlyJobs ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let lang=localStorage.getItem("chainlyjobs.lang")||"id";
+const T={
+id:{jobs:"Lowongan",dashboard:"Dashboard",apps:"Lamaran",cv:"CV Builder",company:"Perusahaan",alerts:"Alert",saved:"Tersimpan",
+heroTitle:"Kerja berikutnya mulai dari sini.",heroSub:"Lowongan teknologi, data, desain, keuangan, dan operasional di Jakarta, Bekasi, Bandung, dan remote. Lamar dengan profil ChainlySSO, lacak tiap tahapnya, bangun CV, lalu pantau semuanya di dashboard grafik.",
+searchPh:"Cari posisi, perusahaan, atau skill — mis. React, data analyst, magang",searchBtn:"Cari lowongan",
+openJobs:"lowongan terbuka",companies:"perusahaan",remoteJobs:"bisa remote",avgSalary:"rata-rata gaji maks",
+allLoc:"Semua lokasi",allType:"Semua tipe",allLevel:"Semua level",allSalary:"Semua gaji",remoteOnly:"Remote saja",
+sortNew:"Terbaru",sortSalary:"Gaji tertinggi",sortDeadline:"Deadline terdekat",sortMatch:"Paling cocok",
+results:n=>n+" lowongan ditemukan",noJobs:"Tidak ada lowongan yang cocok",noJobsSub:"Coba longgarkan filter atau kata kunci lain.",
+perMonth:"/bulan",posted:d=>d===0?"Hari ini":d===1?"Kemarin":d+" hari lalu",deadline:d=>"Tutup dalam "+d+" hari",
+applicants:"pelamar",apply:"Lamar sekarang",applied:"Sudah dilamar",detail:"Lihat detail",share:"Bagikan",linkCopied:"Tautan lowongan disalin",
+savedH:"Lowongan tersimpan",savedSub:"Bookmark kamu tersimpan per akun ChainlySSO di browser ini.",
+noSaved:"Belum ada lowongan tersimpan",noSavedSub:"Ketuk ikon bookmark pada lowongan untuk menyimpannya di sini.",
+appsH:"Lamaran saya",appsSub:"Pantau perjalanan tiap lamaran dari terkirim sampai offering. Tombol simulasi memajukan status seperti balasan rekruter.",
+noApps:"Belum ada lamaran",noAppsSub:"Lamar lowongan pertamamu dari halaman Lowongan.",
+advance:"Simulasi: status berikutnya",rejectSim:"Simulasi ditolak",withdraw:"Tarik lamaran",appliedOn:"Dilamar",
+cvH:"CV Builder",cvSub:"Isi formulir, pratinjau berubah langsung. Cetak atau simpan sebagai PDF dari tombol di bawah pratinjau.",
+cvComplete:"Kelengkapan CV",classic:"Klasik",printCv:"Cetak / PDF",
+dashH:"Dashboard",dashSub:"Grafik perjalanan kariermu: lamaran dari waktu ke waktu, status, kategori, funnel, dan kisaran gaji.",
+lineH:"Grafik garis lamaran",lineHint:"Total kumulatif lamaran terkirim. Sentuh atau arahkan kursor untuk detail per hari.",
+d7:"7 hari",d30:"30 hari",donutH:"Lamaran per status",donutHint:"Sebaran status pipeline saat ini.",
+barH:"Lamaran per kategori",barHint:"Bidang yang paling sering kamu lamar.",funnelH:"Funnel konversi",funnelHint:"Berapa lamaran yang mencapai tiap tahap.",
+salaryH:"Kisaran gaji lowongan",salaryHint:"Rata-rata gaji maksimum per kategori (juta Rp/bulan).",
+recH:"Rekomendasi untukmu",recHint:"Skor kecocokan dari skill di CV Builder kamu.",match:"cocok",
+kpiApps:"Total lamaran",kpiActive:"Lamaran aktif",kpiInterview:"Sampai interview",kpiSaved:"Lowongan tersimpan",kpiCv:"Kelengkapan CV",
+compH:"Mode perusahaan",compSub:"Pasang lowongan baru (langsung muncul di daftar), kelola pelamar, dan lihat statistik rekrutmen.",
+compBarH:"Pelamar per lowongan",compBarHint:"Lowongan dengan pelamar terbanyak.",compLineH:"Grafik garis pelamar masuk",compLineHint:"Pelamar baru per hari, 14 hari terakhir (simulasi).",
+postH:"Pasang lowongan baru",applicantsH:"Daftar pelamar",applicantsHint:"Ubah status pelamar; perubahan tersimpan di browser ini.",
+alertsH:"Job alert & pencarian tersimpan",alertsSub:"Berlangganan kata kunci; kami hitung lowongan yang cocok saat ini. Simpan juga kombinasi filter favoritmu.",
+newAlertH:"Alert baru",keyword:"Kata kunci",location:"Lokasi",subscribe:"Berlangganan alert",
+savedSearchH:"Pencarian tersimpan",savedSearchHint:"Simpan filter yang sedang aktif di halaman Lowongan, lalu terapkan lagi kapan saja.",
+saveCurrent:"Simpan pencarian saat ini",matching:n=>n+" lowongan cocok saat ini",applySearch:"Terapkan",del:"Hapus",
+noAlerts:"Belum ada alert. Buat yang pertama di atas.",noSavedSearch:"Belum ada pencarian tersimpan.",
+footDemo:"bagian dari ekosistem Chainly. Demo: lowongan dan perusahaan bersifat contoh, data lamaran/CV tersimpan lokal per akun ChainlySSO di browser ini, status pipeline adalah simulasi.",
+notifH:"Notifikasi",noNotif:"Belum ada notifikasi.",markRead:"Tandai semua dibaca",
+desc:"Deskripsi pekerjaan",req:"Kualifikasi",benefits:"Benefit",skills:"Skill",type:"Tipe",level:"Level",category:"Kategori",salary:"Gaji",
+back:"Kembali",next:"Lanjut",submitApp:"Kirim lamaran",stepOf:(a,b)=>"Langkah "+a+" dari "+b,
+stepProfile:"Profil",stepCv:"Ringkasan CV",stepLetter:"Surat lamaran",stepScreen:"Pertanyaan screening",
+profileFrom:"Profil dari ChainlySSO",guestProfile:"Kamu menjelajah sebagai tamu. Masuk dengan ChainlySSO agar nama dan foto tersinkron, atau isi manual di bawah.",
+fullName:"Nama lengkap",headline:"Headline / posisi incaran",phoneNote:"Nomor HP (opsional, hanya tersimpan lokal)",
+cvSummary:"Ringkasan CV",cvSummaryHint:"Diambil dari CV Builder; boleh diubah khusus lamaran ini.",
+genLetter:"Buat dari template",coverLetter:"Surat lamaran",
+q1:"Kapan kamu bisa mulai bekerja?",q1a:["Segera","2 minggu lagi","1 bulan lagi"],q2:"Ekspektasi gaji per bulan (Rp)",q3:"Bersedia kerja hybrid/onsite sesuai lokasi lowongan?",
+yes:"Ya",no:"Tidak",appSent:"Lamaran terkirim. Pantau statusnya di menu Lamaran.",
+statusChanged:s=>"Status lamaran berubah: "+s,alertCreated:"Alert dibuat",jobPosted:"Lowongan terpasang dan muncul di daftar",
+searchSaved:"Pencarian tersimpan",savedToast:"Lowongan disimpan",unsavedToast:"Bookmark dihapus",
+companyKpiJobs:"Lowongan aktif",companyKpiApplicants:"Total pelamar",companyKpiInterview:"Di tahap interview+",companyKpiAvg:"Rata-rata pelamar/lowongan",
+postTitle:"Judul posisi",postCompany:"Nama perusahaan",postLoc:"Lokasi",postType:"Tipe",postLevel:"Level",postCat:"Kategori",
+postSalMin:"Gaji min (juta Rp)",postSalMax:"Gaji maks (juta Rp)",postSkills:"Skill (pisahkan koma)",postDesc:"Deskripsi singkat",postBtn:"Pasang lowongan",
+applicant:"Pelamar",position:"Posisi",appliedCol:"Tanggal",statusCol:"Status",
+cvName:"Nama lengkap",cvRole:"Posisi / headline",cvCity:"Kota domisili",cvEmail:"Email (tampil di CV)",cvSummaryF:"Ringkasan profil",
+cvEdu:"Pendidikan (satu baris per entri)",cvExp:"Pengalaman (satu baris per entri)",cvSkills:"Skill (pisahkan koma)",cvLang:"Bahasa",
+summarySec:"Ringkasan",eduSec:"Pendidikan",expSec:"Pengalaman",skillSec:"Keahlian",langSec:"Bahasa",
+tipsDone:"CV sudah lengkap. Tinggal sesuaikan ringkasan untuk tiap lowongan.",
+tipsMore:f=>"Lengkapi: "+f.join(", ")+".",
+lineTip:(d,total,day)=>d+" — total "+total+" lamaran ("+day+" pada hari itu)",
+welcomeNotif:"Selamat datang di ChainlyJobs. Ada lowongan baru yang cocok dengan skill CV kamu.",
+demoSeedNote:"Contoh riwayat lamaran demo"},
+en:{jobs:"Jobs",dashboard:"Dashboard",apps:"Applications",cv:"CV Builder",company:"Company",alerts:"Alerts",saved:"Saved",
+heroTitle:"Your next job starts here.",heroSub:"Tech, data, design, finance, and operations roles in Jakarta, Bekasi, Bandung, and remote. Apply with your ChainlySSO profile, track every stage, build a CV, and watch it all on a chart dashboard.",
+searchPh:"Search role, company, or skill — e.g. React, data analyst, intern",searchBtn:"Search jobs",
+openJobs:"open jobs",companies:"companies",remoteJobs:"remote friendly",avgSalary:"avg max salary",
+allLoc:"All locations",allType:"All types",allLevel:"All levels",allSalary:"Any salary",remoteOnly:"Remote only",
+sortNew:"Newest",sortSalary:"Highest salary",sortDeadline:"Closing soon",sortMatch:"Best match",
+results:n=>n+" jobs found",noJobs:"No matching jobs",noJobsSub:"Try loosening the filters or another keyword.",
+perMonth:"/month",posted:d=>d===0?"Today":d===1?"Yesterday":d+" days ago",deadline:d=>"Closes in "+d+" days",
+applicants:"applicants",apply:"Apply now",applied:"Applied",detail:"View detail",share:"Share",linkCopied:"Job link copied",
+savedH:"Saved jobs",savedSub:"Your bookmarks are stored per ChainlySSO account in this browser.",
+noSaved:"No saved jobs yet",noSavedSub:"Tap the bookmark icon on a job to keep it here.",
+appsH:"My applications",appsSub:"Follow each application from sent to offering. The simulation button advances status like a recruiter reply.",
+noApps:"No applications yet",noAppsSub:"Apply to your first job from the Jobs page.",
+advance:"Simulate: next status",rejectSim:"Simulate rejection",withdraw:"Withdraw",appliedOn:"Applied",
+cvH:"CV Builder",cvSub:"Fill the form and the preview updates live. Print or save as PDF from the button above the preview.",
+cvComplete:"CV completeness",classic:"Classic",printCv:"Print / PDF",
+dashH:"Dashboard",dashSub:"Charts of your job hunt: applications over time, status, category, funnel, and salary ranges.",
+lineH:"Applications line chart",lineHint:"Cumulative applications sent. Touch or hover for per-day detail.",
+d7:"7 days",d30:"30 days",donutH:"Applications by status",donutHint:"Current pipeline status spread.",
+barH:"Applications by category",barHint:"Fields you apply to most.",funnelH:"Conversion funnel",funnelHint:"How many applications reached each stage.",
+salaryH:"Job salary ranges",salaryHint:"Average maximum salary per category (million IDR/month).",
+recH:"Recommended for you",recHint:"Match score from the skills in your CV Builder.",match:"match",
+kpiApps:"Total applications",kpiActive:"Active applications",kpiInterview:"Reached interview",kpiSaved:"Saved jobs",kpiCv:"CV completeness",
+compH:"Company mode",compSub:"Post a new job (it appears in the list instantly), manage applicants, and see hiring stats.",
+compBarH:"Applicants per job",compBarHint:"Jobs with the most applicants.",compLineH:"Incoming applicants line chart",compLineHint:"New applicants per day, last 14 days (simulated).",
+postH:"Post a new job",applicantsH:"Applicants",applicantsHint:"Change applicant status; changes are stored in this browser.",
+alertsH:"Job alerts & saved searches",alertsSub:"Subscribe to a keyword; we count currently matching jobs. Save favorite filter combos too.",
+newAlertH:"New alert",keyword:"Keyword",location:"Location",subscribe:"Subscribe to alert",
+savedSearchH:"Saved searches",savedSearchHint:"Save the filters currently active on the Jobs page and re-apply them anytime.",
+saveCurrent:"Save current search",matching:n=>n+" jobs match right now",applySearch:"Apply",del:"Delete",
+noAlerts:"No alerts yet. Create your first above.",noSavedSearch:"No saved searches yet.",
+footDemo:"part of the Chainly ecosystem. Demo: jobs and companies are examples, application/CV data is stored locally per ChainlySSO account in this browser, pipeline statuses are simulated.",
+notifH:"Notifications",noNotif:"No notifications yet.",markRead:"Mark all read",
+desc:"Job description",req:"Requirements",benefits:"Benefits",skills:"Skills",type:"Type",level:"Level",category:"Category",salary:"Salary",
+back:"Back",next:"Continue",submitApp:"Submit application",stepOf:(a,b)=>"Step "+a+" of "+b,
+stepProfile:"Profile",stepCv:"CV summary",stepLetter:"Cover letter",stepScreen:"Screening questions",
+profileFrom:"Profile from ChainlySSO",guestProfile:"You are browsing as a guest. Sign in with ChainlySSO to sync name and photo, or fill in manually below.",
+fullName:"Full name",headline:"Headline / target role",phoneNote:"Phone (optional, stored locally only)",
+cvSummary:"CV summary",cvSummaryHint:"Taken from CV Builder; editable for this application.",
+genLetter:"Generate from template",coverLetter:"Cover letter",
+q1:"When can you start?",q1a:["Immediately","In 2 weeks","In 1 month"],q2:"Expected monthly salary (IDR)",q3:"Willing to work hybrid/onsite at the job location?",
+yes:"Yes",no:"No",appSent:"Application sent. Track its status in Applications.",
+statusChanged:s=>"Application status changed: "+s,alertCreated:"Alert created",jobPosted:"Job posted and now in the list",
+searchSaved:"Search saved",savedToast:"Job saved",unsavedToast:"Bookmark removed",
+companyKpiJobs:"Active jobs",companyKpiApplicants:"Total applicants",companyKpiInterview:"At interview stage+",companyKpiAvg:"Avg applicants/job",
+postTitle:"Job title",postCompany:"Company name",postLoc:"Location",postType:"Type",postLevel:"Level",postCat:"Category",
+postSalMin:"Min salary (million IDR)",postSalMax:"Max salary (million IDR)",postSkills:"Skills (comma separated)",postDesc:"Short description",postBtn:"Post job",
+applicant:"Applicant",position:"Position",appliedCol:"Date",statusCol:"Status",
+cvName:"Full name",cvRole:"Role / headline",cvCity:"City",cvEmail:"Email (shown on CV)",cvSummaryF:"Profile summary",
+cvEdu:"Education (one entry per line)",cvExp:"Experience (one entry per line)",cvSkills:"Skills (comma separated)",cvLang:"Languages",
+summarySec:"Summary",eduSec:"Education",expSec:"Experience",skillSec:"Skills",langSec:"Languages",
+tipsDone:"Your CV is complete. Tailor the summary per job.",
+tipsMore:f=>"Complete: "+f.join(", ")+".",
+lineTip:(d,total,day)=>d+" — "+total+" total applications ("+day+" that day)",
+welcomeNotif:"Welcome to ChainlyJobs. New jobs match the skills in your CV.",
+demoSeedNote:"Demo application history"}};
+const t=k=>(T[lang]&&T[lang][k])||T.id[k]||k;
+const PIPELINE=["Terkirim","Screening","Tes","Interview","Offering","Diterima"];
+const STATUS_COLORS={Terkirim:"#0B6BFF",Screening:"#38B6FF",Tes:"#7A4FD0",Interview:"#E8A13A",Offering:"#0E9F6E",Diterima:"#087A54",Ditolak:"#D64545"};
+/* id,title,company,loc,type,level,cat,salMin,salMax(juta),remote,postedDays,deadlineDays,applicants,skills */
+const RAW=[
+["frontend-react","Frontend Developer (React)","Nusantara Digital","Jakarta","Full-time","Mid","Teknologi",9,14,1,1,18,86,"React,JavaScript,TypeScript,CSS,REST API"],
+["backend-node","Backend Developer (Node.js)","Arunika Cloud","Jakarta","Full-time","Mid","Teknologi",10,16,1,2,21,112,"Node.js,PostgreSQL,REST API,Docker,Redis"],
+["fullstack-junior","Full Stack Developer Junior","Bekasi Tech Labs","Bekasi","Full-time","Junior","Teknologi",6,9,0,1,14,143,"JavaScript,PHP,MySQL,HTML,CSS"],
+["magang-web","Magang Web Developer","Chainly Studio","Bekasi","Magang","Magang","Teknologi",2,3,1,0,10,210,"HTML,CSS,JavaScript,Git"],
+["mobile-flutter","Mobile Developer (Flutter)","Sunda Apps","Bandung","Full-time","Mid","Teknologi",9,15,1,3,25,74,"Flutter,Dart,REST API,Firebase"],
+["qa-engineer","QA Engineer","Nusantara Digital","Jakarta","Full-time","Junior","Teknologi",6,10,0,4,16,58,"Manual Testing,Postman,SQL,Selenium"],
+["devops-junior","DevOps Engineer Junior","Arunika Cloud","Remote","Full-time","Junior","Teknologi",8,13,1,2,20,67,"Linux,Docker,CI/CD,Google Cloud,Git"],
+["data-analyst","Data Analyst","Finara","Jakarta","Full-time","Mid","Data",9,15,1,1,17,129,"SQL,Python,Excel,Tableau,Statistik"],
+["data-scientist","Data Scientist","Finara","Jakarta","Full-time","Mid","Data",13,20,1,5,28,91,"Python,Machine Learning,SQL,Statistik"],
+["magang-data","Magang Data Analyst","DataKita","Bandung","Magang","Magang","Data",2.5,3.5,1,1,12,187,"Excel,SQL,Python,Visualisasi Data"],
+["bi-analyst","Business Intelligence Analyst","Retailindo","Bekasi","Full-time","Junior","Data",7,11,0,3,15,52,"SQL,Power BI,Excel,ETL"],
+["uiux-designer","UI/UX Designer","Chainly Studio","Jakarta","Full-time","Mid","UI/UX",8,14,1,2,19,98,"Figma,Design System,User Research,Prototyping"],
+["product-designer-junior","Product Designer Junior","Sunda Apps","Bandung","Full-time","Junior","UI/UX",6,10,1,4,22,83,"Figma,UI Design,Wireframe,Design System"],
+["magang-uiux","Magang UI/UX Designer","KreatifHub","Remote","Magang","Magang","UI/UX",2,3,1,0,9,264,"Figma,UI Design,Wireframe"],
+["graphic-designer","Graphic Designer","KreatifHub","Bekasi","Kontrak","Junior","UI/UX",5,8,0,6,13,44,"Photoshop,Illustrator,Branding,Social Media"],
+["finance-staff","Staff Finance & Accounting","Retailindo","Bekasi","Full-time","Junior","Keuangan",6,9,0,3,16,71,"Excel,Akuntansi,Perpajakan,ERP"],
+["financial-analyst","Financial Analyst","Finara","Jakarta","Full-time","Mid","Keuangan",10,16,0,7,24,63,"Financial Modeling,Excel,SQL,Presentasi"],
+["magang-finance","Magang Finance","Bank Arunika","Jakarta","Magang","Magang","Keuangan",3,4,0,11,8,231,"Excel,Akuntansi,Administrasi"],
+["audit-internal","Internal Auditor","Bank Arunika","Jakarta","Full-time","Mid","Keuangan",9,14,0,8,26,39,"Audit,Excel,Manajemen Risiko,SQL"],
+["digital-marketing","Digital Marketing Specialist","KreatifHub","Jakarta","Full-time","Junior","Marketing",6,10,1,2,15,117,"SEO,Google Ads,Social Media,Copywriting"],
+["content-writer","Content Writer","MediaNusa","Remote","Kontrak","Junior","Marketing",5,8,1,1,12,95,"Copywriting,SEO,Riset,WordPress"],
+["social-media","Social Media Officer","MediaNusa","Bandung","Full-time","Junior","Marketing",5.5,8.5,0,4,18,104,"Social Media,Canva,Copywriting,Video Pendek"],
+["magang-marketing","Magang Digital Marketing","Retailindo","Bekasi","Magang","Magang","Marketing",2,3,0,5,10,176,"Social Media,Excel,Copywriting"],
+["ops-admin","Admin Operasional","Logistik Cepat","Bekasi","Full-time","Junior","Operasional",5,7.5,0,2,14,66,"Excel,Administrasi,Inventory,Komunikasi"],
+["ops-supervisor","Supervisor Operasional Gudang","Logistik Cepat","Bekasi","Full-time","Mid","Operasional",8,12,0,9,20,41,"Inventory,Leadership,Excel,WMS"],
+["customer-support","Customer Support Specialist","Sunda Apps","Remote","Full-time","Junior","Operasional",5,8,1,1,13,88,"Komunikasi,CRM,Troubleshooting,Inggris"],
+["hr-staff","Staff HR & Rekrutmen","Nusantara Digital","Jakarta","Full-time","Junior","Operasional",6,9,0,6,17,57,"Rekrutmen,Administrasi,Excel,Komunikasi"],
+["project-coordinator","Project Coordinator IT","Bekasi Tech Labs","Bekasi","Full-time","Mid","Teknologi",9,13,0,3,21,48,"Manajemen Proyek,Agile,Komunikasi,Jira"],
+["system-analyst","System Analyst","Bank Arunika","Jakarta","Full-time","Mid","Teknologi",10,15,0,10,23,54,"Analisis Sistem,SQL,UML,Dokumentasi"],
+["cyber-junior","Cyber Security Analyst Junior","Arunika Cloud","Remote","Full-time","Junior","Teknologi",8,13,1,4,27,72,"Network Security,Linux,SIEM,Analisis Log"]];
+const CAT_DESC={
+"Teknologi":"Kamu akan membangun dan merawat fitur produk yang dipakai ribuan pengguna, bekerja dalam tim kecil dengan code review, sprint dua mingguan, dan target rilis yang jelas. Posisi ini cocok untuk yang suka memecah masalah teknis jadi solusi sederhana yang terukur.",
+"Data":"Kamu akan mengubah data mentah menjadi keputusan: menyusun query, membersihkan dataset, membuat dashboard, dan mempresentasikan temuan ke tim bisnis. Ketelitian dan kemampuan bercerita dengan angka adalah kunci di peran ini.",
+"UI/UX":"Kamu akan merancang pengalaman produk dari riset pengguna sampai prototipe siap handoff ke developer. Tim desain kami kecil, jadi keputusanmu berdampak langsung ke produk yang rilis.",
+"Keuangan":"Kamu akan menjaga akurasi laporan dan arus kas perusahaan, berkoordinasi dengan tim operasional dan auditor eksternal. Detail kecil yang kamu temukan hari ini mencegah masalah besar di akhir kuartal.",
+"Marketing":"Kamu akan merencanakan dan mengeksekusi kampanye yang terukur: konten, iklan, dan kanal organik. Setiap kampanye dievaluasi dari data, bukan sekadar rasa.",
+"Operasional":"Kamu akan memastikan proses harian berjalan rapi dan tepat waktu, berkoordinasi lintas tim, dan mengusulkan perbaikan proses yang bisa langsung dieksekusi."};
+const CAT_REQ={
+"Teknologi":["Pengalaman relevan sesuai level posisi (portofolio/GitHub jadi nilai plus)","Terbiasa Git dan kolaborasi code review","Mampu menulis kode yang bersih dan terdokumentasi","Komunikasi Bahasa Indonesia yang baik; Inggris pasif minimal"],
+"Data":["Kuat di SQL dan spreadsheet","Pernah membuat dashboard atau laporan berkala","Paham statistik dasar dan cara membaca tren","Teliti dan nyaman mempresentasikan temuan"],
+"UI/UX":["Portofolio studi kasus yang menunjukkan proses, bukan hanya hasil akhir","Mahir Figma termasuk auto-layout dan komponen","Paham prinsip usability dan aksesibilitas dasar","Terbiasa menerima dan memberi kritik desain"],
+"Keuangan":["Latar belakang akuntansi/keuangan atau pengalaman setara","Mahir Excel (pivot, lookup, rekonsiliasi)","Paham dasar perpajakan Indonesia","Teliti, jujur, dan rapi dalam dokumentasi"],
+"Marketing":["Pernah mengelola kampanye atau kanal konten end-to-end","Paham metrik dasar: CTR, konversi, CAC","Menulis copy Bahasa Indonesia yang enak dibaca","Nyaman membaca dashboard analitik"],
+"Operasional":["Terorganisir dan terbiasa tenggat harian","Mahir spreadsheet dan administrasi digital","Komunikasi jelas ke banyak pihak","Bersedia bekerja sesuai jadwal operasional"]};
+const BENEFITS=["BPJS Kesehatan & Ketenagakerjaan","THR dan bonus kinerja","Laptop kerja","Budget pelatihan & sertifikasi","Cuti tahunan 12 hari","Asuransi kesehatan tambahan"];
+function expandJob(r){
+  const [id,title,company,loc,type,level,cat,salMin,salMax,remote,posted,deadline,applicants,skills]=r;
+  return {id,title,company,loc,type,level,cat,salMin,salMax,remote:!!remote,posted,deadline,applicants,
+    skills:skills.split(","),desc:CAT_DESC[cat],req:CAT_REQ[cat],benefits:BENEFITS.slice(0,4+(id.length%3))};
+}
+const SEED_JOBS=RAW.map(expandJob);
+const DEFAULT_CV={name:"Raka Pratama",role:"Frontend Developer",city:"Bekasi",email:"raka.pratama@contoh.id",
+summary:"Lulusan Sistem Informasi yang fokus pada pengembangan web modern. Terbiasa membangun antarmuka responsif dengan React dan JavaScript, mengonsumsi REST API, dan bekerja dengan Git dalam tim kecil.",
+edu:"S1 Sistem Informasi — Universitas Contoh (2021–2025), IPK 3.70\nSMA Negeri Contoh Bekasi — IPA (2018–2021)",
+exp:"Frontend Developer (Magang) — Studio Digital Bekasi (2024): membangun dashboard internal dengan React dan REST API.\nFreelance Web Developer (2023–sekarang): 6 situs profil UMKM, dari desain sampai deploy.",
+skills:"React, JavaScript, HTML, CSS, REST API, Git, SQL, Figma",
+lang:"Bahasa Indonesia (native), English (working proficiency)"};
+const COMPANY_APPLICANTS=[
+["Salsabila N.","frontend-react",1],["Bagas W.","frontend-react",0],["Intan P.","data-analyst",3],["Rizky A.","magang-web",0],
+["Dewi L.","uiux-designer",2],["Fajar H.","backend-node",1],["Putri M.","magang-data",0],["Andika S.","fullstack-junior",2],
+["Nadia R.","digital-marketing",1],["Yusuf K.","data-analyst",0],["Tania V.","uiux-designer",4],["Galih P.","backend-node",3]];
+let ssoUser=null;
+function accountKey(){return "chainlyjobs."+((ssoUser&&ssoUser.email)||"guest")+".v1"}
+let state=null;
+function daysAgoISO(d){const x=new Date();x.setDate(x.getDate()-d);return x.toISOString()}
+function seedState(){
+  const seedApps=[["frontend-react",26,3],["data-analyst",22,2],["uiux-designer",19,5],["fullstack-junior",15,1],
+    ["backend-node",12,3],["magang-web",9,6],["digital-marketing",6,1],["qa-engineer",3,0],["product-designer-junior",1,0]];
+  const apps=seedApps.map(([jobId,days,stage],i)=>{
+    const history=[{status:"Terkirim",at:daysAgoISO(days),note:t("demoSeedNote")}];
+    for(let s=1;s<=Math.min(stage,5);s++)history.push({status:PIPELINE[s],at:daysAgoISO(Math.max(0,days-s*2)),note:""});
+    if(stage===6)history.push({status:"Ditolak",at:daysAgoISO(Math.max(0,days-8)),note:""});
+    return {id:"app-seed-"+i,jobId,appliedAt:daysAgoISO(days),
+      status:stage===6?"Ditolak":PIPELINE[stage],history,cover:"",answers:{}};
+  });
+  return {saved:["backend-node","uiux-designer"],apps,cv:{...DEFAULT_CV},alerts:[],savedSearches:[],
+    customJobs:[],applicantStatus:{},cvTemplate:"modern",
+    notifs:[{id:"n0",text:t("welcomeNotif"),at:daysAgoISO(0),read:false}]};
+}
+function loadState(){
+  try{state=JSON.parse(localStorage.getItem(accountKey()))}catch(e){state=null}
+  if(!state||!Array.isArray(state.apps)){state=seedState();saveState()}
+  state.cv={...DEFAULT_CV,...(state.cv||{})};
+}
+function saveState(){try{localStorage.setItem(accountKey(),JSON.stringify(state))}catch(e){}}
+function allJobs(){return [...(state.customJobs||[]),...SEED_JOBS]}
+function jobById(id){return allJobs().find(j=>j.id===id)}
+function fmtSalary(j){const f=n=>String(n).replace(".",",");return "Rp"+f(j.salMin)+"–"+f(j.salMax)+" jt"}
+function initials(name){return name.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()}
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),3200)}
+function notify(text){state.notifs.unshift({id:"n"+Date.now(),text,at:new Date().toISOString(),read:false});saveState();renderBell()}
+function cvSkills(){return (state.cv.skills||"").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean)}
+function matchScore(job){
+  const mine=cvSkills();if(!mine.length||!job.skills.length)return 0;
+  const hit=job.skills.filter(s=>mine.includes(s.toLowerCase())).length;
+  return Math.round(hit/job.skills.length*100);
+}
+function appliedJobIds(){return new Set(state.apps.map(a=>a.jobId))}
+/* ---- navigation ---- */
+const NAV=[["jobs","💼"],["dashboard","📈"],["apps","🗂️"],["cv","📄"],["company","🏢"],["alerts","🔔"],["saved","🔖"]];
+let currentView="jobs";
+function renderNav(){
+  $("#mainNav").innerHTML=NAV.map(([v])=>`<button data-nav="${v}" class="${v===currentView?"on":""}">${t(v)}</button>`).join("");
+  $("#bottomNav").innerHTML=NAV.filter(([v])=>v!=="saved"&&v!=="alerts")
+    .map(([v,ic])=>`<button data-nav="${v}" class="${v===currentView?"on":""}"><span class="ic">${ic}</span>${t(v)}</button>`).join("");
+}
+function showView(v){
+  currentView=v;
+  $$(".view").forEach(el=>el.classList.toggle("on",el.id==="view-"+v));
+  $("#hero").style.display=v==="jobs"?"":"none";
+  renderNav();
+  if(v==="jobs")renderJobs();
+  if(v==="saved")renderSaved();
+  if(v==="apps")renderApps();
+  if(v==="cv"){renderCvForm();renderCvPreview()}
+  if(v==="dashboard")renderDashboard();
+  if(v==="company")renderCompany();
+  if(v==="alerts")renderAlerts();
+  window.scrollTo({top:0});
+}
+document.addEventListener("click",e=>{
+  const nav=e.target.closest("[data-nav]");
+  if(nav){e.preventDefault();showView(nav.dataset.nav)}
+});
+/* ---- filters & job list ---- */
+let filters={q:"",loc:"",type:"",level:"",salary:"",remote:false,sort:"new"};
+function renderFilters(){
+  const locs=[...new Set(allJobs().map(j=>j.loc))];
+  $("#filters").innerHTML=`
+    <select id="fLoc" aria-label="${t("location")}"><option value="">${t("allLoc")}</option>${locs.map(l=>`<option ${filters.loc===l?"selected":""}>${l}</option>`).join("")}</select>
+    <select id="fType" aria-label="${t("type")}"><option value="">${t("allType")}</option>${["Full-time","Magang","Kontrak"].map(x=>`<option ${filters.type===x?"selected":""}>${x}</option>`).join("")}</select>
+    <select id="fLevel" aria-label="${t("level")}"><option value="">${t("allLevel")}</option>${["Magang","Junior","Mid"].map(x=>`<option ${filters.level===x?"selected":""}>${x}</option>`).join("")}</select>
+    <select id="fSalary" aria-label="${t("salary")}"><option value="">${t("allSalary")}</option>
+      ${[5,8,10,12].map(n=>`<option value="${n}" ${String(filters.salary)===String(n)?"selected":""}>≥ Rp${n} jt</option>`).join("")}</select>
+    <button type="button" class="chip-toggle ${filters.remote?"on":""}" id="fRemote" aria-pressed="${filters.remote}">🏠 ${t("remoteOnly")}</button>
+    <select id="fSort" aria-label="Urutkan">
+      <option value="new" ${filters.sort==="new"?"selected":""}>${t("sortNew")}</option>
+      <option value="salary" ${filters.sort==="salary"?"selected":""}>${t("sortSalary")}</option>
+      <option value="deadline" ${filters.sort==="deadline"?"selected":""}>${t("sortDeadline")}</option>
+      <option value="match" ${filters.sort==="match"?"selected":""}>${t("sortMatch")}</option>
+    </select>`;
+  $("#fLoc").onchange=e=>{filters.loc=e.target.value;renderJobs(false)};
+  $("#fType").onchange=e=>{filters.type=e.target.value;renderJobs(false)};
+  $("#fLevel").onchange=e=>{filters.level=e.target.value;renderJobs(false)};
+  $("#fSalary").onchange=e=>{filters.salary=e.target.value;renderJobs(false)};
+  $("#fSort").onchange=e=>{filters.sort=e.target.value;renderJobs(false)};
+  $("#fRemote").onclick=()=>{filters.remote=!filters.remote;renderJobs()};
+}
+function filteredJobs(){
+  const q=filters.q.trim().toLowerCase();
+  let list=allJobs().filter(j=>{
+    if(q&&!(j.title+" "+j.company+" "+j.cat+" "+j.skills.join(" ")).toLowerCase().includes(q))return false;
+    if(filters.loc&&j.loc!==filters.loc)return false;
+    if(filters.type&&j.type!==filters.type)return false;
+    if(filters.level&&j.level!==filters.level)return false;
+    if(filters.salary&&j.salMax<Number(filters.salary))return false;
+    if(filters.remote&&!j.remote)return false;
+    return true;
+  });
+  if(filters.sort==="salary")list.sort((a,b)=>b.salMax-a.salMax);
+  else if(filters.sort==="deadline")list.sort((a,b)=>a.deadline-b.deadline);
+  else if(filters.sort==="match")list.sort((a,b)=>matchScore(b)-matchScore(a));
+  else list.sort((a,b)=>a.posted-b.posted);
+  return list;
+}
+function jobCard(j){
+  const saved=state.saved.includes(j.id), applied=appliedJobIds().has(j.id), m=matchScore(j);
+  const tileCls=j.id.length%3===0?" alt":j.id.length%3===1?" alt2":"";
+  return `<article class="card job-card" data-job="${j.id}">
+    <div class="job-head">
+      <div class="logo-tile${tileCls}" aria-hidden="true">${esc(initials(j.company))}</div>
+      <div><h3>${esc(j.title)}</h3><div class="company">${esc(j.company)} · ${esc(j.loc)}</div></div>
+      <button class="savebtn ${saved?"on":""}" data-save="${j.id}" aria-label="Bookmark ${esc(j.title)}" aria-pressed="${saved}">🔖</button>
+    </div>
+    <div class="meta">
+      <span class="tag">${esc(j.type)}</span><span class="tag level">${esc(j.level)}</span>
+      <span class="tag">${esc(j.cat)}</span>${j.remote?`<span class="tag remote">Remote</span>`:""}
+      ${m>=40?`<span class="match">${m}% ${t("match")}</span>`:""}
+    </div>
+    <div class="salary">${fmtSalary(j)} <small>${t("perMonth")}</small></div>
+    <div class="meta">${j.skills.slice(0,4).map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
+    <div class="job-foot">
+      <span class="when">${t("posted")(j.posted)} · ${j.applicants} ${t("applicants")}</span>
+      <button class="btn btn-g" data-detail="${j.id}">${t("detail")}</button>
+      <button class="btn ${applied?"btn-s":"btn-p"}" data-apply="${j.id}" ${applied?"disabled":""}>${applied?t("applied"):t("apply")}</button>
+    </div></article>`;
+}
+function renderJobs(rebuildFilters=true){
+  if(rebuildFilters)renderFilters();
+  const list=filteredJobs();
+  $("#resultCount").textContent=t("results")(list.length);
+  $("#jobGrid").innerHTML=list.map(jobCard).join("");
+  $("#jobEmpty").innerHTML=list.length?"":`<div class="card empty"><b>${t("noJobs")}</b>${t("noJobsSub")}</div>`;
+  const jobs=allJobs();
+  $("#heroStats").innerHTML=`
+    <div><b>${jobs.length}</b><span>${t("openJobs")}</span></div>
+    <div><b>${new Set(jobs.map(j=>j.company)).size}</b><span>${t("companies")}</span></div>
+    <div><b>${jobs.filter(j=>j.remote).length}</b><span>${t("remoteJobs")}</span></div>
+    <div><b>Rp${(jobs.reduce((a,j)=>a+j.salMax,0)/jobs.length).toFixed(1).replace(".",",")} jt</b><span>${t("avgSalary")}</span></div>`;
+}
+function renderSaved(){
+  const list=state.saved.map(jobById).filter(Boolean);
+  $("#savedGrid").innerHTML=list.map(jobCard).join("");
+  $("#savedEmpty").innerHTML=list.length?"":`<div class="card empty"><b>${t("noSaved")}</b>${t("noSavedSub")}</div>`;
+}
+/* ---- job detail ---- */
+let detailJob=null;
+function openDetail(id){
+  const j=jobById(id);if(!j)return;detailJob=j;
+  const applied=appliedJobIds().has(j.id), saved=state.saved.includes(j.id);
+  $("#detailModal").innerHTML=`
+    <button class="x" data-close aria-label="Tutup">✕</button>
+    <div class="job-head">
+      <div class="logo-tile" aria-hidden="true">${esc(initials(j.company))}</div>
+      <div><h3>${esc(j.title)}</h3><div class="company">${esc(j.company)} · ${esc(j.loc)}${j.remote?" · Remote":""}</div></div>
+    </div>
+    <div class="kv">
+      <div><span>${t("salary")}</span><b>${fmtSalary(j)} ${t("perMonth")}</b></div>
+      <div><span>${t("type")} / ${t("level")}</span><b>${esc(j.type)} · ${esc(j.level)}</b></div>
+      <div><span>${t("category")}</span><b>${esc(j.cat)}</b></div>
+      <div><span>Deadline</span><b>${t("deadline")(j.deadline)}</b></div>
+    </div>
+    <div class="detail-sec"><h4>${t("desc")}</h4><p>${esc(j.desc)}</p></div>
+    <div class="detail-sec"><h4>${t("req")}</h4><ul>${j.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
+    <div class="detail-sec"><h4>${t("skills")}</h4><div class="meta">${j.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div></div>
+    <div class="detail-sec"><h4>${t("benefits")}</h4><ul>${j.benefits.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>
+    <div class="modal-foot">
+      <button class="btn btn-g" data-save="${j.id}">${saved?"🔖 "+t("saved"):"🔖 "+t("saved")}</button>
+      <button class="btn btn-g" id="shareBtn">🔗 ${t("share")}</button>
+      <span class="sp"></span>
+      <button class="btn ${applied?"btn-s":"btn-p"}" data-apply="${j.id}" ${applied?"disabled":""}>${applied?t("applied"):t("apply")}</button>
+    </div>`;
+  $("#detailBg").classList.add("on");
+  history.replaceState(null,"","?job="+encodeURIComponent(j.id));
+  $("#shareBtn").onclick=async()=>{
+    const url=location.origin+location.pathname+"?job="+encodeURIComponent(j.id);
+    try{await navigator.clipboard.writeText(url)}catch(e){
+      const ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();
+      document.execCommand("copy");ta.remove();
+    }
+    toast(t("linkCopied")+": "+url);
+  };
+}
+function closeDetail(){$("#detailBg").classList.remove("on");history.replaceState(null,"",location.pathname)}
+/* ---- apply wizard ---- */
+let applyJob=null,applyStep=1,applyDraft={};
+function coverTemplate(j){
+  const name=applyDraft.name||state.cv.name;
+  return `Yth. Tim Rekrutmen ${j.company},\n\nSaya ${name}, ${state.cv.role} yang berdomisili di ${state.cv.city}. Saya melamar posisi ${j.title} karena pengalaman saya di ${state.cv.skills.split(",").slice(0,3).join(", ")} relevan langsung dengan kebutuhan tim Anda.\n\n${state.cv.summary}\n\nSaya siap mengikuti proses seleksi dan bisa mulai ${"sesuai kesepakatan"}. Terima kasih atas pertimbangannya.\n\nHormat saya,\n${name}`;
+}
+function openApply(id){
+  const j=jobById(id);if(!j)return;
+  applyJob=j;applyStep=1;
+  applyDraft={name:(ssoUser&&ssoUser.name)||state.cv.name,headline:state.cv.role,phone:"",
+    summary:state.cv.summary,cover:"",q1:t("q1a")[1],q2:"",q3:t("yes")};
+  closeDetail();renderApply();
+  $("#applyBg").classList.add("on");
+}
+function renderApply(){
+  const j=applyJob,stepTitles=[t("stepProfile"),t("stepCv"),t("stepLetter"),t("stepScreen")];
+  let body="";
+  if(applyStep===1){
+    body=`<p class="sub">${ssoUser?`✅ ${t("profileFrom")}: <b>${esc(ssoUser.name)}</b> (${esc(ssoUser.email)})`:t("guestProfile")}</p>
+    <label class="f">${t("fullName")}</label><input class="in" id="apName" value="${esc(applyDraft.name)}">
+    <label class="f">${t("headline")}</label><input class="in" id="apHeadline" value="${esc(applyDraft.headline)}">
+    <label class="f">${t("phoneNote")}</label><input class="in" id="apPhone" value="${esc(applyDraft.phone)}" placeholder="08xx">`;
+  }else if(applyStep===2){
+    body=`<label class="f">${t("cvSummary")}</label><p class="sub" style="margin:0 0 8px">${t("cvSummaryHint")}</p>
+    <textarea class="in" id="apSummary">${esc(applyDraft.summary)}</textarea>
+    <label class="f">${t("skills")}</label><div class="meta">${state.cv.skills.split(",").map(s=>`<span class="tag">${esc(s.trim())}</span>`).join("")}</div>`;
+  }else if(applyStep===3){
+    body=`<label class="f">${t("coverLetter")}</label>
+    <textarea class="in" id="apCover" style="min-height:220px" placeholder="...">${esc(applyDraft.cover)}</textarea>
+    <button class="btn btn-s" id="genLetterBtn" type="button" style="margin-top:10px">✍️ ${t("genLetter")}</button>`;
+  }else{
+    body=`<label class="f">${t("q1")}</label>
+    <select class="in" id="apQ1">${t("q1a").map(o=>`<option ${applyDraft.q1===o?"selected":""}>${o}</option>`).join("")}</select>
+    <label class="f">${t("q2")}</label><input class="in" id="apQ2" inputmode="numeric" value="${esc(applyDraft.q2)}" placeholder="${j.salMin*1000000}">
+    <label class="f">${t("q3")}</label>
+    <select class="in" id="apQ3"><option ${applyDraft.q3===t("yes")?"selected":""}>${t("yes")}</option><option ${applyDraft.q3===t("no")?"selected":""}>${t("no")}</option></select>`;
+  }
+  $("#applyModal").innerHTML=`
+    <button class="x" data-close-apply aria-label="Tutup">✕</button>
+    <h3>${t("apply")}: ${esc(j.title)}</h3>
+    <div class="company">${esc(j.company)} · ${esc(j.loc)} · ${fmtSalary(j)}</div>
+    <div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=applyStep?"on":""}"></i>`).join("")}</div>
+    <p class="sub" style="margin:0"><b>${t("stepOf")(applyStep,4)} — ${stepTitles[applyStep-1]}</b></p>
+    ${body}
+    <div class="modal-foot">
+      ${applyStep>1?`<button class="btn btn-g" id="apBack">${t("back")}</button>`:""}
+      <span class="sp"></span>
+      ${applyStep<4?`<button class="btn btn-p" id="apNext">${t("next")}</button>`
+        :`<button class="btn btn-p" id="apSubmit">🚀 ${t("submitApp")}</button>`}
+    </div>`;
+  const grab=()=>{
+    if($("#apName"))applyDraft.name=$("#apName").value;
+    if($("#apHeadline"))applyDraft.headline=$("#apHeadline").value;
+    if($("#apPhone"))applyDraft.phone=$("#apPhone").value;
+    if($("#apSummary"))applyDraft.summary=$("#apSummary").value;
+    if($("#apCover"))applyDraft.cover=$("#apCover").value;
+    if($("#apQ1"))applyDraft.q1=$("#apQ1").value;
+    if($("#apQ2"))applyDraft.q2=$("#apQ2").value;
+    if($("#apQ3"))applyDraft.q3=$("#apQ3").value;
+  };
+  if($("#genLetterBtn"))$("#genLetterBtn").onclick=()=>{grab();applyDraft.cover=coverTemplate(j);renderApply()};
+  if($("#apBack"))$("#apBack").onclick=()=>{grab();applyStep--;renderApply()};
+  if($("#apNext"))$("#apNext").onclick=()=>{grab();applyStep++;renderApply()};
+  if($("#apSubmit"))$("#apSubmit").onclick=()=>{grab();submitApplication()};
+}
+function submitApplication(){
+  const j=applyJob;
+  state.apps.unshift({id:"app-"+Date.now(),jobId:j.id,appliedAt:new Date().toISOString(),status:"Terkirim",
+    history:[{status:"Terkirim",at:new Date().toISOString(),note:""}],
+    cover:applyDraft.cover,answers:{name:applyDraft.name,headline:applyDraft.headline,summary:applyDraft.summary,
+      q1:applyDraft.q1,q2:applyDraft.q2,q3:applyDraft.q3}});
+  saveState();
+  $("#applyBg").classList.remove("on");
+  notify(`Lamaran ${j.title} di ${j.company} terkirim.`);
+  toast(t("appSent"));
+  showView("apps");
+}
+/* ---- applications tracking ---- */
+function statusPill(s){
+  const cls=s==="Diterima"||s==="Offering"?"ok":s==="Ditolak"?"bad":s==="Interview"||s==="Tes"?"warn":"";
+  return `<span class="status-pill ${cls}">${esc(s)}</span>`;
+}
+function pipelineHtml(app){
+  const idx=PIPELINE.indexOf(app.status);
+  return `<div class="pipe">${PIPELINE.map((s,i)=>{
+    const cls=app.status==="Ditolak"?(i===0?"done":""):i<idx?"done":i===idx?"now":"";
+    const mark=app.status==="Ditolak"&&i===0?"✓":i<idx||app.status==="Diterima"&&i===idx?"✓":i===idx?"●":"";
+    return `<div class="st ${cls}"><div class="dot">${mark}</div><div class="lb">${s}</div></div>`;
+  }).join("")}</div>`;
+}
+function renderApps(){
+  const list=state.apps;
+  if(!list.length){$("#appsList").innerHTML=`<div class="card empty"><b>${t("noApps")}</b>${t("noAppsSub")}</div>`;return}
+  $("#appsList").innerHTML=list.map(app=>{
+    const j=jobById(app.jobId);if(!j)return"";
+    const terminal=app.status==="Ditolak"||app.status==="Diterima";
+    return `<article class="card app-card" data-app="${app.id}">
+      <div class="job-head">
+        <div class="logo-tile" aria-hidden="true">${esc(initials(j.company))}</div>
+        <div><h3 style="margin:0;font-size:17px">${esc(j.title)}</h3>
+        <div class="company">${esc(j.company)} · ${esc(j.loc)} · ${t("appliedOn")} ${new Date(app.appliedAt).toLocaleDateString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",year:"numeric"})}</div></div>
+        <span style="margin-left:auto">${statusPill(app.status)}</span>
+      </div>
+      ${pipelineHtml(app)}
+      <ul class="timeline">${[...app.history].reverse().map(h=>`<li><b>${esc(h.status)}</b>${h.note?" — "+esc(h.note):""}<small>${new Date(h.at).toLocaleString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></li>`).join("")}</ul>
+      ${terminal?"":`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-p" data-advance="${app.id}">⏭️ ${t("advance")}</button>
+        <button class="btn btn-g" data-reject="${app.id}">${t("rejectSim")}</button>
+        <button class="btn btn-g" data-withdraw="${app.id}">${t("withdraw")}</button>
+      </div>`}
+    </article>`;
+  }).join("");
+}
+function setAppStatus(app,status){
+  app.status=status;
+  app.history.push({status,at:new Date().toISOString(),note:""});
+  saveState();
+  const j=jobById(app.jobId);
+  notify(`${j?j.title:"Lamaran"} — ${t("statusChanged")(status)}`);
+  toast(t("statusChanged")(status));
+  renderApps();
+}
+document.addEventListener("click",e=>{
+  const save=e.target.closest("[data-save]");
+  if(save){
+    const id=save.dataset.save;
+    if(state.saved.includes(id)){state.saved=state.saved.filter(x=>x!==id);toast(t("unsavedToast"))}
+    else{state.saved.push(id);toast(t("savedToast"))}
+    saveState();
+    if(currentView==="jobs")renderJobs(false);
+    if(currentView==="saved")renderSaved();
+    if(detailJob&&$("#detailBg").classList.contains("on"))openDetail(id);
+    return;
+  }
+  const det=e.target.closest("[data-detail]");if(det){openDetail(det.dataset.detail);return}
+  const app=e.target.closest("[data-apply]");if(app&&!app.disabled){openApply(app.dataset.apply);return}
+  if(e.target.closest("[data-close]")){closeDetail();return}
+  if(e.target.closest("[data-close-apply]")){$("#applyBg").classList.remove("on");return}
+  const adv=e.target.closest("[data-advance]");
+  if(adv){const a=state.apps.find(x=>x.id===adv.dataset.advance);
+    const i=PIPELINE.indexOf(a.status);if(i>=0&&i<PIPELINE.length-1)setAppStatus(a,PIPELINE[i+1]);return}
+  const rej=e.target.closest("[data-reject]");
+  if(rej){setAppStatus(state.apps.find(x=>x.id===rej.dataset.reject),"Ditolak");return}
+  const wd=e.target.closest("[data-withdraw]");
+  if(wd){state.apps=state.apps.filter(x=>x.id!==wd.dataset.withdraw);saveState();renderApps();return}
+});
+$("#detailBg").addEventListener("click",e=>{if(e.target.id==="detailBg")closeDetail()});
+$("#applyBg").addEventListener("click",e=>{if(e.target.id==="applyBg")$("#applyBg").classList.remove("on")});
+/* ---- CV builder ---- */
+const CV_FIELDS=[["name","cvName","input"],["role","cvRole","input"],["city","cvCity","input"],["email","cvEmail","input"],
+  ["summary","cvSummaryF","textarea"],["edu","cvEdu","textarea"],["exp","cvExp","textarea"],["skills","cvSkills","textarea"],["lang","cvLang","input"]];
+function renderCvForm(){
+  $("#cvForm").innerHTML=CV_FIELDS.map(([k,label,kind])=>`
+    <label class="f" for="cv-${k}">${t(label)}</label>
+    ${kind==="textarea"
+      ?`<textarea class="in" id="cv-${k}" data-cv="${k}" style="min-height:${k==="summary"?90:76}px">${esc(state.cv[k]||"")}</textarea>`
+      :`<input class="in" id="cv-${k}" data-cv="${k}" value="${esc(state.cv[k]||"")}">`}`).join("");
+  $$("#cvForm [data-cv]").forEach(el=>el.addEventListener("input",()=>{
+    state.cv[el.dataset.cv]=el.value;saveState();renderCvPreview();
+  }));
+  $$("#cvTemplateSeg button").forEach(b=>b.classList.toggle("on",b.dataset.tpl===(state.cvTemplate||"modern")));
+}
+function cvScore(){
+  const checks=[["name",10],["role",10],["city",8],["email",10],["summary",18],["edu",14],["exp",16],["skills",10],["lang",4]];
+  let score=0;const missing=[];
+  for(const [k,w] of checks){
+    const v=(state.cv[k]||"").trim();
+    const ok=k==="summary"?v.length>=80:k==="skills"?v.split(",").filter(Boolean).length>=4:v.length>=3;
+    if(ok)score+=w;else missing.push(t(CV_FIELDS.find(f=>f[0]===k)[1]));
+  }
+  return {score,missing};
+}
+function renderCvPreview(){
+  const cv=state.cv,{score,missing}=cvScore();
+  $("#cvScore").textContent=score+"%";
+  $("#cvMeter").style.width=score+"%";
+  $("#cvTips").textContent=missing.length?t("tipsMore")(missing):t("tipsDone");
+  const lines=s=>(s||"").split("\n").filter(x=>x.trim()).map(x=>`<li>${esc(x.trim())}</li>`).join("");
+  const paper=$("#cvPreview");
+  paper.className="cv-paper"+(state.cvTemplate==="classic"?" classic":"");
+  paper.innerHTML=`
+    <h3>${esc(cv.name||"—")}</h3>
+    <div class="role">${esc(cv.role||"")}</div>
+    <div class="contact">${esc(cv.city||"")}${cv.email?" · "+esc(cv.email):""}</div>
+    <h5>${t("summarySec")}</h5><p>${esc(cv.summary||"")}</p>
+    <h5>${t("expSec")}</h5><ul>${lines(cv.exp)}</ul>
+    <h5>${t("eduSec")}</h5><ul>${lines(cv.edu)}</ul>
+    <h5>${t("skillSec")}</h5><p>${esc(cv.skills||"")}</p>
+    <h5>${t("langSec")}</h5><p>${esc(cv.lang||"")}</p>`;
+}
+$("#cvTemplateSeg").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tpl]");if(!b)return;
+  state.cvTemplate=b.dataset.tpl;saveState();renderCvForm();renderCvPreview();
+});
+$("#printCvBtn").onclick=()=>window.print();
+/* ---- canvas chart helpers ---- */
+function setupCanvas(cv,h){
+  const dpr=window.devicePixelRatio||1,w=cv.clientWidth||cv.parentElement.clientWidth-36;
+  cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+"px";
+  const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w,h};
+}
+function drawLine(cv,points,opts={}){
+  const {ctx,w,h}=setupCanvas(cv,opts.height||300);
+  const pad={l:38,r:14,t:16,b:30},iw=w-pad.l-pad.r,ih=h-pad.t-pad.b;
+  const max=Math.max(4,...points.map(p=>p.y))*1.15;
+  ctx.clearRect(0,0,w,h);
+  ctx.font="11px system-ui";ctx.fillStyle="#5A6B8C";
+  for(let i=0;i<=4;i++){
+    const y=pad.t+ih-(ih*i/4),v=Math.round(max*i/4);
+    ctx.strokeStyle="#E3EDFB";ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
+    ctx.fillText(String(v),8,y+4);
+  }
+  const X=i=>pad.l+(points.length<2?iw/2:iw*i/(points.length-1));
+  const Y=v=>pad.t+ih-(v/max)*ih;
+  const grad=ctx.createLinearGradient(0,pad.t,0,h-pad.b);
+  grad.addColorStop(0,"rgba(11,107,255,.34)");grad.addColorStop(1,"rgba(11,107,255,.02)");
+  ctx.beginPath();
+  points.forEach((p,i)=>i?ctx.lineTo(X(i),Y(p.y)):ctx.moveTo(X(i),Y(p.y)));
+  ctx.lineTo(X(points.length-1),pad.t+ih);ctx.lineTo(X(0),pad.t+ih);ctx.closePath();
+  ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();
+  points.forEach((p,i)=>i?ctx.lineTo(X(i),Y(p.y)):ctx.moveTo(X(i),Y(p.y)));
+  ctx.strokeStyle="#0B6BFF";ctx.lineWidth=3;ctx.lineJoin="round";ctx.stroke();
+  points.forEach((p,i)=>{
+    if(points.length>14&&i%3!==0&&i!==points.length-1)return;
+    ctx.beginPath();ctx.arc(X(i),Y(p.y),4,0,7);ctx.fillStyle="#fff";ctx.fill();
+    ctx.strokeStyle="#0B4FD6";ctx.lineWidth=2.5;ctx.stroke();
+  });
+  ctx.fillStyle="#5A6B8C";
+  const step=Math.ceil(points.length/6);
+  points.forEach((p,i)=>{if(i%step===0||i===points.length-1)ctx.fillText(p.label,X(i)-14,h-10)});
+  cv._points=points.map((p,i)=>({x:X(i),y:Y(p.y),...p}));
+  return cv._points;
+}
+function drawDonut(cv,parts){
+  const {ctx,w,h}=setupCanvas(cv,240);
+  const cx=w/2,cy=h/2,R=Math.min(w,h)/2-14,r=R*0.62;
+  const total=parts.reduce((a,p)=>a+p.value,0)||1;
+  let a=-Math.PI/2;
+  ctx.clearRect(0,0,w,h);
+  for(const p of parts){
+    if(!p.value)continue;
+    const sweep=p.value/total*Math.PI*2;
+    ctx.beginPath();ctx.arc(cx,cy,R,a,a+sweep);ctx.arc(cx,cy,r,a+sweep,a,true);ctx.closePath();
+    ctx.fillStyle=p.color;ctx.fill();a+=sweep;
+  }
+  ctx.fillStyle="#0A2A6B";ctx.font="900 30px system-ui";ctx.textAlign="center";
+  ctx.fillText(String(total),cx,cy+2);
+  ctx.font="600 12px system-ui";ctx.fillStyle="#5A6B8C";
+  ctx.fillText(t("apps"),cx,cy+22);ctx.textAlign="left";
+}
+function drawBars(cv,items,opts={}){
+  const {ctx,w,h}=setupCanvas(cv,opts.height||240);
+  const pad={l:opts.labelW||92,r:36,t:10,b:10},iw=w-pad.l-pad.r;
+  const max=Math.max(1,...items.map(i=>i.value));
+  const rowH=(h-pad.t-pad.b)/Math.max(1,items.length);
+  ctx.clearRect(0,0,w,h);ctx.font="12.5px system-ui";
+  items.forEach((it,i)=>{
+    const y=pad.t+i*rowH+rowH*0.18,bh=rowH*0.6,bw=Math.max(4,iw*it.value/max);
+    ctx.fillStyle="#2B3D63";ctx.fillText(it.label.slice(0,16),4,y+bh/2+4);
+    const g=ctx.createLinearGradient(pad.l,0,pad.l+bw,0);
+    g.addColorStop(0,"#0A2A6B");g.addColorStop(1,it.color||"#0B6BFF");
+    ctx.fillStyle=g;
+    ctx.beginPath();ctx.roundRect(pad.l,y,bw,bh,7);ctx.fill();
+    ctx.fillStyle="#0A2A6B";ctx.font="800 12.5px system-ui";
+    ctx.fillText(opts.fmt?opts.fmt(it.value):String(it.value),pad.l+bw+7,y+bh/2+4);
+    ctx.font="12.5px system-ui";
+  });
+}
+function countUp(el,target,suffix=""){
+  const start=performance.now(),dur=700;
+  const tick=now=>{
+    const p=Math.min(1,(now-start)/dur),v=Math.round(target*(1-Math.pow(1-p,3)));
+    el.textContent=v+suffix;
+    if(p<1)requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+/* ---- dashboard ---- */
+let dashRange=30;
+function appSeries(days){
+  const today=new Date();today.setHours(0,0,0,0);
+  const perDay=new Array(days).fill(0);
+  let before=0;
+  for(const app of state.apps){
+    const d=new Date(app.appliedAt);d.setHours(0,0,0,0);
+    const diff=Math.round((today-d)/86400000);
+    if(diff<0)continue;
+    if(diff>=days)before++;else perDay[days-1-diff]++;
+  }
+  let cum=before;
+  return perDay.map((n,i)=>{
+    cum+=n;
+    const d=new Date(today);d.setDate(d.getDate()-(days-1-i));
+    return {y:cum,day:n,date:d,label:d.toLocaleDateString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"})};
+  });
+}
+function renderDashboard(){
+  const apps=state.apps;
+  const active=apps.filter(a=>!["Ditolak","Diterima"].includes(a.status)).length;
+  const interview=apps.filter(a=>["Interview","Offering","Diterima"].includes(a.status)).length;
+  const {score}=cvScore();
+  const kpis=[[apps.length,t("kpiApps"),""],[active,t("kpiActive"),""],[interview,t("kpiInterview"),""],
+    [state.saved.length,t("kpiSaved"),""],[score,t("kpiCv"),"%"]];
+  $("#kpis").innerHTML=kpis.map(([v,label])=>`<div class="kpi"><b data-count="${v}">0</b><span>${label}</span></div>`).join("");
+  $$("#kpis [data-count]").forEach((el,i)=>countUp(el,kpis[i][0],kpis[i][2]));
+  const pts=drawLine($("#lineChart"),appSeries(dashRange),{height:300});
+  const tip=$("#lineTip");
+  const showTip=p=>{if(p)tip.textContent=t("lineTip")(p.label,p.y,p.day)};
+  showTip(pts[pts.length-1]);
+  const lineCv=$("#lineChart");
+  const onMove=e=>{
+    const rect=lineCv.getBoundingClientRect();
+    const x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+    let best=null,bd=1e9;
+    for(const p of lineCv._points||[]){const d=Math.abs(p.x-x);if(d<bd){bd=d;best=p}}
+    showTip(best);
+    drawLine(lineCv,appSeries(dashRange),{height:300});
+    if(best){const ctx=lineCv.getContext("2d");
+      ctx.beginPath();ctx.arc(best.x,best.y,7,0,7);ctx.fillStyle="#0B6BFF";ctx.fill();
+      ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();}
+  };
+  lineCv.onmousemove=onMove;lineCv.ontouchmove=onMove;lineCv.ontouchstart=onMove;
+  const statuses=[...PIPELINE,"Ditolak"];
+  const parts=statuses.map(s=>({label:s,value:apps.filter(a=>a.status===s).length,color:STATUS_COLORS[s]}));
+  drawDonut($("#donutChart"),parts);
+  $("#donutLegend").innerHTML=parts.filter(p=>p.value).map(p=>
+    `<span><i style="background:${p.color}"></i>${p.label} · ${p.value} (${apps.length?Math.round(p.value/apps.length*100):0}%)</span>`).join("");
+  const byCat={};
+  for(const a of apps){const j=jobById(a.jobId);if(j)byCat[j.cat]=(byCat[j.cat]||0)+1}
+  drawBars($("#barChart"),Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([label,value])=>({label,value})));
+  const reached=s=>apps.filter(a=>a.history.some(h=>h.status===s)).length;
+  const funnelMax=Math.max(1,reached("Terkirim"));
+  $("#funnel").innerHTML=PIPELINE.map(s=>{
+    const n=reached(s);
+    return `<div class="funnel-row"><span>${s}</span><div class="funnel-bar" style="width:${Math.max(4,n/funnelMax*100)}%"></div><b>${n}</b></div>`;
+  }).join("");
+  const salByCat={};
+  for(const j of allJobs()){(salByCat[j.cat]=salByCat[j.cat]||[]).push(j.salMax)}
+  drawBars($("#salaryChart"),Object.entries(salByCat)
+    .map(([label,v])=>({label,value:Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10}))
+    .sort((a,b)=>b.value-a.value),{fmt:v=>String(v).replace(".",",")+" jt"});
+  const recs=allJobs().filter(j=>!appliedJobIds().has(j.id))
+    .map(j=>({j,m:matchScore(j)})).sort((a,b)=>b.m-a.m).slice(0,5);
+  $("#recList").innerHTML=recs.map(({j,m})=>`
+    <div class="rec-row">
+      <div class="logo-tile" style="width:44px;height:44px;font-size:14px" aria-hidden="true">${esc(initials(j.company))}</div>
+      <div style="flex:1;min-width:0"><b>${esc(j.title)}</b><div class="company">${esc(j.company)} · ${esc(j.loc)} · ${fmtSalary(j)}</div></div>
+      <span class="match">${m}% ${t("match")}</span>
+      <button class="btn btn-g" data-detail="${j.id}">${t("detail")}</button>
+    </div>`).join("");
+}
+$("#rangeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("[data-range]");if(!b)return;
+  dashRange=Number(b.dataset.range);
+  $$("#rangeSeg button").forEach(x=>x.classList.toggle("on",x===b));
+  renderDashboard();
+});
+/* ---- company ---- */
+function companyApplicants(){
+  return COMPANY_APPLICANTS.map(([name,jobId,stage],i)=>{
+    const key=name+"|"+jobId;
+    return {name,job:jobById(jobId),stage,status:state.applicantStatus[key]||PIPELINE[stage],key,
+      date:daysAgoISO(2+i)};
+  }).filter(a=>a.job);
+}
+function renderCompany(){
+  const jobs=allJobs(),apps=companyApplicants();
+  const totalApplicants=jobs.reduce((a,j)=>a+j.applicants,0);
+  const interview=apps.filter(a=>["Interview","Offering","Diterima"].includes(a.status)).length;
+  const kpis=[[jobs.length,t("companyKpiJobs")],[totalApplicants,t("companyKpiApplicants")],
+    [interview,t("companyKpiInterview")],[Math.round(totalApplicants/jobs.length),t("companyKpiAvg")]];
+  $("#compKpis").innerHTML=kpis.map(([v,label])=>`<div class="kpi"><b data-count="${v}">0</b><span>${label}</span></div>`).join("");
+  $$("#compKpis [data-count]").forEach((el,i)=>countUp(el,kpis[i][0]));
+  drawBars($("#compBar"),[...jobs].sort((a,b)=>b.applicants-a.applicants).slice(0,6)
+    .map(j=>({label:j.title.split("(")[0].trim(),value:j.applicants})),{height:230,labelW:130});
+  const seed=[4,6,5,8,7,10,9,12,11,14,13,16,15,18];
+  drawLine($("#compLine"),seed.map((y,i)=>{
+    const d=new Date();d.setDate(d.getDate()-(13-i));
+    return {y,day:y,date:d,label:d.toLocaleDateString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"})};
+  }),{height:230});
+  $("#postJobForm").innerHTML=`
+    <div class="row2">
+      <div><label class="f">${t("postTitle")}</label><input class="in" id="pjTitle" required placeholder="mis. Backend Developer (Go)"></div>
+      <div><label class="f">${t("postCompany")}</label><input class="in" id="pjCompany" required placeholder="mis. Arunika Cloud"></div>
+    </div>
+    <div class="row2">
+      <div><label class="f">${t("postLoc")}</label><select class="in" id="pjLoc"><option>Jakarta</option><option>Bekasi</option><option>Bandung</option><option>Remote</option></select></div>
+      <div><label class="f">${t("postCat")}</label><select class="in" id="pjCat">${Object.keys(CAT_DESC).map(c=>`<option>${c}</option>`).join("")}</select></div>
+    </div>
+    <div class="row2">
+      <div><label class="f">${t("postType")}</label><select class="in" id="pjType"><option>Full-time</option><option>Magang</option><option>Kontrak</option></select></div>
+      <div><label class="f">${t("postLevel")}</label><select class="in" id="pjLevel"><option>Magang</option><option selected>Junior</option><option>Mid</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label class="f">${t("postSalMin")}</label><input class="in" id="pjSalMin" type="number" min="0" step="0.5" value="6" required></div>
+      <div><label class="f">${t("postSalMax")}</label><input class="in" id="pjSalMax" type="number" min="0" step="0.5" value="9" required></div>
+    </div>
+    <label class="f">${t("postSkills")}</label><input class="in" id="pjSkills" placeholder="Go, PostgreSQL, Docker">
+    <label class="f">${t("postDesc")}</label><textarea class="in" id="pjDesc" style="min-height:80px"></textarea>
+    <button class="btn btn-p" type="submit" style="margin-top:16px">📢 ${t("postBtn")}</button>`;
+  $("#postJobForm").onsubmit=e=>{
+    e.preventDefault();
+    const cat=$("#pjCat").value;
+    const job={id:"custom-"+Date.now(),title:$("#pjTitle").value.trim(),company:$("#pjCompany").value.trim(),
+      loc:$("#pjLoc").value,type:$("#pjType").value,level:$("#pjLevel").value,cat,
+      salMin:Number($("#pjSalMin").value)||0,salMax:Number($("#pjSalMax").value)||0,
+      remote:$("#pjLoc").value==="Remote",posted:0,deadline:21,applicants:0,
+      skills:$("#pjSkills").value.split(",").map(s=>s.trim()).filter(Boolean),
+      desc:$("#pjDesc").value.trim()||CAT_DESC[cat],req:CAT_REQ[cat],benefits:BENEFITS.slice(0,4)};
+    state.customJobs.unshift(job);saveState();
+    toast(t("jobPosted"));notify(`Lowongan baru terpasang: ${job.title} di ${job.company}.`);
+    renderCompany();
+  };
+  $("#applicantTable").innerHTML=`<thead><tr><th>${t("applicant")}</th><th>${t("position")}</th><th>${t("appliedCol")}</th><th>${t("statusCol")}</th></tr></thead>
+  <tbody>${apps.map(a=>`<tr>
+    <td><b>${esc(a.name)}</b></td><td>${esc(a.job.title)}<div class="company">${esc(a.job.company)}</div></td>
+    <td>${new Date(a.date).toLocaleDateString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"short"})}</td>
+    <td><select data-applicant="${esc(a.key)}" aria-label="Status ${esc(a.name)}">
+      ${[...PIPELINE,"Ditolak"].map(s=>`<option ${a.status===s?"selected":""}>${s}</option>`).join("")}
+    </select></td></tr>`).join("")}</tbody>`;
+  $$("#applicantTable [data-applicant]").forEach(sel=>sel.onchange=()=>{
+    state.applicantStatus[sel.dataset.applicant]=sel.value;saveState();
+    toast(t("statusChanged")(sel.value));renderCompany();
+  });
+}
+/* ---- alerts & saved searches ---- */
+function alertMatches(a){
+  const q=a.keyword.toLowerCase();
+  return allJobs().filter(j=>(!a.loc||j.loc===a.loc||(a.loc==="Remote"&&j.remote))&&
+    (j.title+" "+j.company+" "+j.cat+" "+j.skills.join(" ")).toLowerCase().includes(q)).length;
+}
+function renderAlerts(){
+  $("#alertList").innerHTML=state.alerts.length?state.alerts.map((a,i)=>`
+    <div class="rec-row"><div style="flex:1"><b>🔔 ${esc(a.keyword)}</b>
+    <div class="company">${esc(a.loc||t("allLoc"))} · ${t("matching")(alertMatches(a))}</div></div>
+    <button class="btn btn-g" data-del-alert="${i}">${t("del")}</button></div>`).join("")
+    :`<p class="sub">${t("noAlerts")}</p>`;
+  $("#savedSearchList").innerHTML=state.savedSearches.length?state.savedSearches.map((s,i)=>`
+    <div class="rec-row"><div style="flex:1"><b>${esc(s.name)}</b>
+    <div class="company">${esc([s.filters.q,s.filters.loc,s.filters.type,s.filters.level,s.filters.remote?"Remote":""].filter(Boolean).join(" · ")||"—")}</div></div>
+    <button class="btn btn-s" data-use-search="${i}">${t("applySearch")}</button>
+    <button class="btn btn-g" data-del-search="${i}">${t("del")}</button></div>`).join("")
+    :`<p class="sub">${t("noSavedSearch")}</p>`;
+}
+$("#alertForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const keyword=$("#alertKeyword").value.trim();if(!keyword)return;
+  state.alerts.unshift({keyword,loc:$("#alertLoc").value});saveState();
+  $("#alertKeyword").value="";
+  toast(t("alertCreated"));renderAlerts();
+});
+$("#saveSearchBtn").onclick=()=>{
+  const name=[filters.q,filters.loc,filters.type,filters.level].filter(Boolean).join(" · ")||t("jobs")+" "+new Date().toLocaleDateString("id-ID");
+  state.savedSearches.unshift({name,filters:{...filters}});saveState();
+  toast(t("searchSaved"));renderAlerts();
+};
+document.addEventListener("click",e=>{
+  const da=e.target.closest("[data-del-alert]");
+  if(da){state.alerts.splice(Number(da.dataset.delAlert),1);saveState();renderAlerts();return}
+  const ds=e.target.closest("[data-del-search]");
+  if(ds){state.savedSearches.splice(Number(ds.dataset.delSearch),1);saveState();renderAlerts();return}
+  const us=e.target.closest("[data-use-search]");
+  if(us){filters={...state.savedSearches[Number(us.dataset.useSearch)].filters};
+    $("#searchInput").value=filters.q||"";showView("jobs")}
+});
+/* ---- notifications ---- */
+function renderBell(){
+  const unread=state.notifs.filter(n=>!n.read).length;
+  const badge=$("#bellBadge");badge.hidden=!unread;badge.textContent=unread;
+}
+function renderNotifs(){
+  $("#notifPanel").innerHTML=`<div style="display:flex;align-items:center;gap:10px">
+    <b style="color:var(--navy);font-size:17px;flex:1">${t("notifH")}</b>
+    <button class="btn btn-g" id="markReadBtn" style="min-height:40px;padding:8px 12px">${t("markRead")}</button></div>
+    ${state.notifs.length?state.notifs.map(n=>`<div class="notif ${n.read?"":"unread"}">${esc(n.text)}
+      <small>${new Date(n.at).toLocaleString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div>`).join("")
+      :`<p class="sub">${t("noNotif")}</p>`}`;
+  $("#markReadBtn").onclick=()=>{state.notifs.forEach(n=>n.read=true);saveState();renderBell();renderNotifs()};
+}
+$("#bellBtn").onclick=e=>{e.stopPropagation();renderNotifs();$("#notifPanel").classList.toggle("on")};
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#notifPanel"))$("#notifPanel").classList.remove("on");
+});
+/* ---- i18n & init ---- */
+function applyLang(){
+  document.documentElement.lang=lang;
+  $("#langBtn").textContent=lang==="id"?"EN":"ID";
+  $("#heroTitle").textContent=t("heroTitle");
+  $("#heroSub").textContent=t("heroSub");
+  $("#searchInput").placeholder=t("searchPh");
+  $("#searchBtn").textContent=t("searchBtn");
+  $$("[data-t]").forEach(el=>{el.textContent=t(el.dataset.t)});
+  renderNav();
+}
+$("#langBtn").onclick=()=>{
+  lang=lang==="id"?"en":"id";
+  localStorage.setItem("chainlyjobs.lang",lang);
+  applyLang();showView(currentView);
+};
+$("#searchForm").addEventListener("submit",e=>{
+  e.preventDefault();filters.q=$("#searchInput").value;showView("jobs");
+});
+$("#searchInput").addEventListener("input",e=>{filters.q=e.target.value;if(currentView==="jobs")renderJobs(false)});
+let resizeT;
+window.addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>{
+  if(currentView==="dashboard")renderDashboard();
+  if(currentView==="company")renderCompany();
+},250)});
+loadState();
+applyLang();
+renderBell();
+showView("jobs");
+const deepJob=new URLSearchParams(location.search).get("job");
+if(deepJob&&jobById(deepJob))openDetail(deepJob);
+/* ChainlySSO sync: per-account storage, live name/photo via shared client chip */
+function onSso(user){
+  const prev=ssoUser&&ssoUser.email,next=user&&user.email;
+  ssoUser=user;
+  if(prev!==next){loadState();renderBell();showView(currentView)}
+}
+if(window.ChainlySSO)window.ChainlySSO.onChange(onSso);
+else document.addEventListener("chainlysso:change",e=>onSso(e.detail));
+window.addEventListener("load",()=>{
+  if(window.ChainlySSO){window.ChainlySSO.renderChip($("#chainlysso-chip"));window.ChainlySSO.onChange(onSso)}
+});
+</script>
+</body>
+</html>
